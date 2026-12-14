@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import rules from './rules.md?raw'
-import { BookOpen, Dice5, Shield, Heart, Backpack, Sparkles, ChevronLeft, ChevronRight, Sun, Moon, RotateCcw } from 'lucide-vue-next'
+import { BookOpen, Dice5, Shield, Heart, Backpack, Sparkles, ChevronLeft, ChevronRight, Sun, Moon, RotateCcw, UserRound, Star, Feather, Pencil, HeartPulse, ShieldHalf } from 'lucide-vue-next'
 import QliphothShell from './Qliphoth.vue'
 
 type Step = 0 | 1 | 2 | 3 | 4 | 5 | 6
@@ -64,7 +64,8 @@ function startCreator(){step.value=0;name.value='未命名角色';origin.value='
 function randomReason(){reasonRoll.value=rollDie(12); identity.value=reasonRoll.value?['傭兵、押貨人、打手','逃犯、逃兵、逃婚的人','尋親者、配方獵人、失憶者','流民、被逐的教友、棄族者','工匠、行商、信差','教會差使、燭台信使、渡鴉眼線','渡海者、遠客、自稱的舊世界人','賞金獵人、獵殼學徒、復仇者','修士、朝聖者、教會調查員','學者、抄寫員、符紋讀者','掘墓人、遺物販子、拾荒者','沒落貴族、私生子、被逐的長子'][reasonRoll.value-1]:'' }
 function sectionForOrigin(o:string){const start=rules.indexOf(`### ${o}（`); if(start<0)return ''; const end=rules.indexOf('\n### ',start+5); return rules.slice(start,end<0?rules.length:end)}
 const originSection = computed(()=>sectionForOrigin(origin.value))
-function traitsFor(o:string){const section=sectionForOrigin(o);const line=section.split('\n').find(x=>x.startsWith('- '))||'';return line.replace(/^- /,'').split(/；(?=[^；]+：)/).map(part=>({label:part.split('：')[0],detail:part.split('：').slice(1).join('：')})).filter(x=>x.label)}
+function traitsFor(o:string){const section=sectionForOrigin(o);const line=section.split('\n').find(x=>x.startsWith('- '))||'';return line.replace(/^- /,'').split(/；(?=[^；：]{1,10}：)/).map(part=>({label:part.split('：')[0],detail:part.split('：').slice(1).join('：')})).filter(x=>x.label)}
+function traitsForCharacter(character:any){const selected=character?.traits||[];const mixed=String(character?.origin||'').match(/混血（([^＋]+)＋([^）]+)）/);const sources=mixed?[mixed[1],mixed[2]]:[character?.origin||''];const available=sources.flatMap((source:string)=>traitsFor(source));if(!mixed)return available;const found=available.filter((trait:any)=>selected.includes(trait.label));return found.length?found:selected.map((label:string)=>({label,detail:''}))}
 const mixedTraitOptions = computed(()=>[...traitsFor(parentA.value),...traitsFor(parentB.value)].map((t,i)=>({...t,id:`${i}-${t.label}`})))
 function toggleMixedTrait(id:string){if(mixedTraits.value.includes(id))mixedTraits.value=mixedTraits.value.filter(x=>x!==id);else if(mixedTraits.value.length<2)mixedTraits.value=[...mixedTraits.value,id]}
 function htmlEscape(s:string){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -96,7 +97,7 @@ const rulesHtml = computed(()=>markdownToHtml(rules))
 
 <template>
 <QliphothShell ref="qliphothRef" v-model:person-view="view" @create-character="startCreator">
-<template #person="{character:qPerson,stats:qComputed,editProfile:qEditProfile}">
+<template #person="{character:qPerson,stats:qComputed,editProfile:qEditProfile,editGear,setTab}">
 <div class="q-person-slot">
 <div class="app-shell" :class="{light:!dark}">
  <header class="topbar"><div class="brand"><div class="brand-mark">殼</div><div><strong>殼・角色工坊</strong><small>自建桌專用 · Character Creator</small></div></div><nav class="main-nav"><button :class="{active:view==='creator'}" @click="view='creator'">創角流程</button><button :class="{active:view==='sheet'}" @click="view='sheet'">角色卡</button><button :class="{active:view==='rules'}" @click="view='rules'"><BookOpen :size="15"/> 完整規則</button></nav><button class="icon-btn" @click="dark=!dark"><Sun v-if="dark"/><Moon v-else/></button></header>
@@ -124,7 +125,23 @@ const rulesHtml = computed(()=>markdownToHtml(rules))
    </section>
    <div class="wizard-footer"><button class="outline-btn" :disabled="step===0" @click="prev"><ChevronLeft/> 上一步</button><span>第 {{step+1}} 步，共 7 步</span><button class="primary-btn" @click="next">{{step===6?'完成創角，查看角色卡':'下一步'}} <ChevronRight/></button></div>
   </template>
-  <template v-else-if="view==='sheet'"><div class="page-heading"><div><div class="eyebrow">CHARACTER SHEET · LEVEL {{qPerson.lvl}}</div><h1>{{qPerson.name||'未命名角色'}}</h1><p>{{qPerson.origin}} · {{qPerson.role||'冒險者'}}</p></div><button class="outline-btn" @click="qEditProfile">編輯人物資料</button></div><div class="quick-stats"><div class="stat-card"><span>生命值 HP</span><strong><Heart/> {{qPerson.hp}} / {{qComputed.hp}}</strong></div><div class="stat-card"><span>防禦</span><strong><Shield/> {{qComputed.ac}}</strong></div><div class="stat-card"><span>護甲</span><strong>{{qComputed.ar}}</strong></div><div class="stat-card"><span>格擋</span><strong>{{qComputed.block}}</strong></div></div><section class="panel"><div class="panel-title"><h2>五項屬性</h2><span>能力加值</span></div><div class="ability-grid"><div v-for="(value,index) in qPerson.stat" :key="index" class="ability-card"><span>{{['力量','敏銳','體魄','智力','精神'][index]}}</span><b>{{signed(value)}}</b></div></div></section><section class="panel"><div class="panel-title"><h2>角色資料</h2><span>起始裝備</span></div><p>玩家：{{qPerson.player||'—'}} · 身分：{{qPerson.role||'—'}}</p><p>出身：{{qPerson.origin||'—'}} · 特徵：{{qPerson.traits.join('、')||'—'}}</p><p>組織：{{qPerson.org||'—'}} · 信仰：{{qPerson.faith||'—'}}</p><p>專精：{{Object.entries(qPerson.stars).map(([key,value])=>`${key} ${'◆'.repeat(Number(value))}`).join('、')||'—'}}</p><p>能力：{{qPerson.skills.map((x:any)=>x.n).join('、')||'—'}}</p><p>裝備：{{qPerson.gear.map((x:any)=>`${x.n}（${x.slot}）`).join('、')||'—'}}</p><p>通貨：{{qPerson.money[0]}} 金 · {{qPerson.money[1]}} 銀 · {{qPerson.money[2]}} 銅</p><p>背景：{{qPerson.bio||'—'}}</p></section></template>
+  <template v-else-if="view==='sheet'">
+   <div class="character-sheet-grid">
+    <div class="character-sheet-column">
+     <section class="q-card"><div class="q-card-head"><h2><UserRound/>人物資料</h2><button class="q-icon-button" aria-label="編輯人物資料" @click="qEditProfile"><Pencil/></button></div>
+      <div class="q-row"><b>玩家名稱</b><span>{{qPerson.player||'—'}}</span></div><div class="q-row"><b>角色名稱</b><span>{{qPerson.name||'未命名角色'}}</span></div><div class="q-row"><b>出身</b><span>{{qPerson.origin||'—'}}</span></div><div class="q-row"><b>身分</b><span>{{qPerson.role||'—'}}</span></div><div class="q-row"><b>組織</b><span>{{qPerson.org||'—'}}</span></div><div class="q-row"><b>信仰</b><span>{{qPerson.faith||'—'}}</span></div><p class="character-sheet-bio">{{qPerson.bio||'尚未填寫角色背景。'}}</p>
+     </section>
+     <section class="q-card"><div class="q-card-head"><h2><Star/>專精領域</h2></div><div v-for="(value,key) in qPerson.stars" :key="key" class="q-row"><b>{{key}}</b><span class="q-stars">{{'◆'.repeat(Number(value))}}{{'◇'.repeat(Math.max(0,4-Number(value)))}}</span></div><p v-if="!Object.keys(qPerson.stars).length" class="q-muted">尚未投入專精點。</p></section>
+     <section class="q-card"><div class="q-card-head"><h2><HeartPulse/>戰鬥數值</h2></div><div class="character-vitals"><div><span>生命值 HP</span><b>{{qPerson.hp}}<small> / {{qComputed.hp}}</small></b></div><div><span>防禦</span><b>{{qComputed.ac}}</b></div><div><span>護甲</span><b>{{qComputed.ar}}</b></div><div><span>格擋</span><b>{{qComputed.block}}</b></div></div></section>
+     <section class="q-card"><div class="q-card-head"><h2><ShieldHalf/>五項屬性</h2><span>能力加值</span></div><div class="character-attributes"><div v-for="(value,index) in qPerson.stat" :key="index"><span>{{['力量','敏銳','體魄','智力','精神'][index]}}</span><b>{{signed(value)}}</b></div></div></section>
+    </div>
+    <div class="character-sheet-column">
+     <section class="q-card"><div class="q-card-head"><h2><Feather/>出身特徵</h2></div><div v-for="trait in traitsForCharacter(qPerson)" :key="trait.label" class="character-trait"><b>{{trait.label}}</b><p v-if="trait.detail">{{trait.detail}}</p></div><p v-if="!qPerson.traits?.length" class="q-muted">尚未設定出身特徵。</p></section>
+     <section class="q-card"><div class="q-card-head"><h2><Shield/>已裝備</h2><button class="q-link" @click="setTab(4)">管理　›</button></div><div v-for="(gear,index) in qPerson.gear" :key="`${gear.n}-${index}`" class="character-equipped"><span class="character-equipped-icon"><Shield/></span><div><b>{{gear.n}}</b><small>{{[gear.slot,gear.cat,gear.size,gear.q,gear.note].filter(Boolean).join(' · ')}}</small></div><button class="character-edit" :aria-label="`編輯${gear.n}`" @click="editGear(index)"><Pencil/></button></div><p v-if="!qPerson.gear.length" class="q-muted">目前沒有裝備。</p></section>
+     <section class="q-card"><div class="q-card-head"><h2><Sparkles/>能力與通貨</h2></div><div class="q-row"><b>已學能力</b><span>{{qPerson.skills.map((x:any)=>x.n).join('、')||'—'}}</span></div><div class="q-row"><b>通貨</b><span>{{qPerson.money[0]}} 金 · {{qPerson.money[1]}} 銀 · {{qPerson.money[2]}} 銅</span></div></section>
+    </div>
+   </div>
+  </template>
   <template v-else><div class="page-heading"><div><div class="eyebrow">REFERENCE · COMPLETE RULEBOOK</div><h1>《殼》完整創角附件</h1><p>依照你提供的文件整理呈現，包含創角七步、出身、領域能力、裝備、計算、瀕死與 GM 提示。</p></div><button class="outline-btn" @click="view='creator'">返回創角</button></div><article class="rules-content" v-html="rulesHtml"></article></template>
   <footer>《殼》自建桌角色工坊 · 規則內容依據使用者提供的完整創角附件</footer>
  </main>
