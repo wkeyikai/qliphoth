@@ -97,7 +97,7 @@ watch(data, () => { try { localStorage.setItem('qliphoth.characters.v1', JSON.st
 function notify(message: string) { toastText.value = message; window.clearTimeout(toastTimer.value); toastTimer.value = window.setTimeout(() => toastText.value = '', 3000) }
 function normalize() {
   if (hasMark('鼓舞') && hasMark('沮喪')) player.value.marks = player.value.marks.filter((x: any) => !['鼓舞', '沮喪'].includes(x.n))
-  if (hasMark('狂暴')) player.value.marks = player.value.marks.filter((x: any) => x.n !== '恐慌')
+  if (hasMark('狂暴') && hasMark('恐慌')) player.value.marks = player.value.marks.filter((x: any) => x.n !== '恐慌')
   for (const k of ['hp', 'ap', 'sp', 'r']) player.value[k] = Math.min(qStats.value[k], Math.max(0, Math.floor(Number(player.value[k]) || 0)))
 }
 watch([player, qStats], normalize, { deep: true, immediate: true })
