@@ -1,0 +1,105 @@
+/* Keep the embedded creator visually aligned with its original live wizard. */
+.q-person-slot > .app-shell { --surface: #1a1e25; --surface2: #222832; --border: #343c49; --muted: #98a1af; --text: #e9e9ed; --accent: #d5a85f; --accent-bg: #3b3022; color: #e9e9ed; }
+.q-person-slot .page-heading { margin-bottom: 26px; }
+.q-person-slot .page-heading h1 { font-family: inherit; font-size: 27px; margin: 7px 0 5px; }
+.q-person-slot .page-heading p { font-size: 12px; color: var(--muted); margin: 0; }
+.q-person-slot .eyebrow { font-size: 10px; letter-spacing: .16em; color: var(--accent); font-weight: 700; }
+.q-person-slot .progress-count { font-size: 30px; color: var(--accent); font-weight: 800; }
+.q-person-slot .progress-count span { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+.q-person-slot .stepper { grid-template-columns: repeat(7, 1fr); gap: 7px; margin-bottom: 18px; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.q-person-slot .stepper button { display: flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--muted); padding: 10px 5px; font-size: 11px; }
+.q-person-slot .stepper button span { width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--border); font-size: 10px; }
+.q-person-slot .stepper button.active { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); box-shadow: none; }
+.q-person-slot .stepper button.done span { background: var(--accent); color: #211a10; border-color: var(--accent); }
+
+.q-person-slot .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: none; }
+.q-person-slot .step-panel { padding: 25px; min-height: 420px; }
+.q-person-slot .panel-title { gap: 16px; margin-bottom: 20px; }
+.q-person-slot .panel-title h2 { font-size: 17px; margin: 0 0 7px; }
+.q-person-slot .panel-title p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.8; }
+.q-person-slot .capacity { font-size: 11px; color: var(--accent); background: var(--accent-bg); border: 0; padding: 7px 10px; border-radius: 7px; }
+
+.q-person-slot .choice-grid { gap: 12px; }
+.q-person-slot .choice-card, .q-person-slot .domain-grid button { background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; padding: 18px 14px; color: var(--text); text-align: left; align-items: flex-start; }
+.q-person-slot .choice-card.selected, .q-person-slot .domain-grid button.selected, .q-person-slot .ability-option.selected { border-color: var(--accent); background: var(--accent-bg); box-shadow: none; }
+.q-person-slot .choice-card b { font-size: 15px; }
+.q-person-slot .choice-card small, .q-person-slot .domain-grid small { font-size: 10px; color: var(--muted); line-height: 1.6; }
+.q-person-slot .origin-detail { margin-top: 18px; padding: 18px; background: var(--surface2); border-radius: 9px; line-height: 1.8; font-size: 12px; }
+.q-person-slot .origin-detail h3 { font-size: 15px; color: var(--accent); }
+.q-person-slot .origin-detail blockquote { border-left: 2px solid var(--accent); padding-left: 12px; color: var(--muted); }
+.q-person-slot .sub-panel { gap: 14px; padding: 18px; background: var(--surface2); border-radius: 9px; margin-top: 18px; }
+.q-person-slot .sub-panel label, .q-person-slot .form-grid label, .q-person-slot .wide-field { gap: 7px; font-size: 11px; color: var(--muted); }
+.q-person-slot select, .q-person-slot input, .q-person-slot textarea { border-radius: 7px; padding: 10px; }
+.q-person-slot .sub-panel p { font-size: 11px; }
+.q-person-slot .trait-options { grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.q-person-slot .trait-options button { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 11px; text-align: left; align-items: flex-start; gap: 5px; }
+.q-person-slot .trait-options button.selected { border-color: var(--accent); background: var(--accent-bg); }
+.q-person-slot .trait-options b { font-size: 11px; color: var(--accent); }
+.q-person-slot .trait-options small { font-size: 10px; color: var(--muted); line-height: 1.6; }
+.q-person-slot .notice { padding: 12px 14px; background: var(--accent-bg); border: 1px solid #765c35; border-radius: 8px; color: var(--text); font-size: 11px; line-height: 1.8; margin-top: 18px; }
+
+.q-person-slot .domain-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.q-person-slot .domain-grid button { padding: 13px; }
+.q-person-slot .domain-grid b { font-size: 13px; }
+.q-person-slot .ability-list { grid-template-columns: 1fr 1fr; gap: 10px; }
+.q-person-slot .ability-option { display: block; width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; padding: 14px; color: var(--text); text-align: left; }
+.q-person-slot .ability-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.q-person-slot .ability-head b { font-size: 13px; }
+.q-person-slot .ability-head span, .q-person-slot .ability-option small { font-size: 10px; color: var(--accent); }
+.q-person-slot .ability-option p { font-size: 11px; color: var(--muted); line-height: 1.7; margin: 9px 0; }
+
+.q-person-slot .stat-roll-grid { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.q-person-slot .roll-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; padding: 15px 10px; gap: 7px; }
+.q-person-slot .roll-card > span { font-size: 12px; color: var(--accent); }
+.q-person-slot .roll-card strong { font-size: 26px; }
+.q-person-slot .roll-card small { font-size: 9px; color: var(--muted); min-height: 14px; }
+.q-person-slot .roll-actions { gap: 5px; }
+.q-person-slot .roll-actions button { background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); padding: 6px 8px; font-size: 10px; }
+
+.q-person-slot .form-grid { grid-template-columns: 1fr 1fr; gap: 15px; }
+.q-person-slot .form-grid select { width: 100%; }
+.q-person-slot .equipment-summary { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.q-person-slot .equipment-summary > div { background: var(--surface2); border: 0; border-radius: 9px; padding: 16px; gap: 4px 8px; }
+.q-person-slot .equipment-summary svg { color: var(--accent); }
+.q-person-slot .equipment-summary b { font-size: 12px; }
+.q-person-slot .equipment-summary small { font-size: 10px; color: var(--muted); }
+.q-person-slot .money-field { gap: 10px; margin-top: 18px; font-size: 11px; color: var(--muted); }
+.q-person-slot .money-field input { width: 100px; }
+
+.q-person-slot .calculated-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.q-person-slot .calculated-grid > div { padding: 15px; background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; gap: 6px; }
+.q-person-slot .calculated-grid span { font-size: 10px; color: var(--muted); }
+.q-person-slot .calculated-grid b { font-size: 22px; }
+.q-person-slot .calculated-grid b svg { width: 17px; color: var(--accent); }
+.q-person-slot .calculated-grid small { font-size: 10px; color: var(--muted); }
+.q-person-slot .stat-mini { gap: 8px; margin-top: 15px; }
+.q-person-slot .stat-mini span { font-size: 11px; background: var(--surface2); border-radius: 6px; padding: 7px 10px; }
+.q-person-slot .wide-field { margin: 14px 0; }
+.q-person-slot .wide-field input, .q-person-slot .wide-field textarea { width: 100%; color: var(--text); }
+.q-person-slot .reason-box { gap: 15px; padding: 15px; background: var(--surface2); border-radius: 9px; margin: 16px 0; }
+.q-person-slot .reason-result b { font-size: 13px; color: var(--accent); }
+.q-person-slot .reason-result p { font-size: 11px; color: var(--muted); margin: 4px 0; }
+.q-person-slot .wizard-footer { margin-top: 17px; }
+.q-person-slot .wizard-footer > span { font-size: 10px; color: var(--muted); }
+.q-person-slot .outline-btn, .q-person-slot .primary-btn { border-radius: 8px; padding: 10px 14px; font-size: 11px; }
+.q-person-slot .outline-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+.q-person-slot .primary-btn { background: var(--accent); border: 1px solid var(--accent); color: #211a10; font-weight: 700; box-shadow: none; }
+.q-person-slot .outline-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+@media (max-width: 800px) {
+  .q-person-slot .stepper { grid-template-columns: repeat(4, 1fr); }
+  .q-person-slot .choice-grid, .q-person-slot .domain-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-person-slot .stat-roll-grid { grid-template-columns: repeat(3, 1fr); }
+  .q-person-slot .calculated-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .q-person-slot .page-heading h1 { font-size: 22px; }
+  .q-person-slot .stepper { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .q-person-slot .stepper button { font-size: 9px; flex-direction: column; gap: 3px; padding: 7px 2px; }
+  .q-person-slot .step-panel { padding: 16px; }
+  .q-person-slot .ability-list { grid-template-columns: 1fr; }
+  .q-person-slot .stat-roll-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-person-slot .form-grid, .q-person-slot .equipment-summary { grid-template-columns: 1fr; }
+  .q-person-slot .wizard-footer .outline-btn, .q-person-slot .wizard-footer .primary-btn { padding: 9px; font-size: 10px; }
+}
