@@ -32,11 +32,12 @@
 .q-person-slot .sub-panel label, .q-person-slot .form-grid label, .q-person-slot .wide-field { gap: 7px; font-size: 11px; color: var(--muted); }
 .q-person-slot select, .q-person-slot input, .q-person-slot textarea { border-radius: 7px; padding: 10px; }
 .q-person-slot .sub-panel p { font-size: 11px; }
+.q-person-slot .pure-traits .trait-options { margin-top: 18px; padding: 18px; background: var(--surface2); border-radius: 9px; }
 .q-person-slot .trait-options { grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
-.q-person-slot .trait-options button { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 11px; text-align: left; align-items: flex-start; gap: 5px; }
-.q-person-slot .trait-options button.selected { border-color: var(--accent); background: var(--accent-bg); }
-.q-person-slot .trait-options b { font-size: 11px; color: var(--accent); }
-.q-person-slot .trait-options small { font-size: 10px; color: var(--muted); line-height: 1.6; }
+.q-person-slot .trait-options button, .q-person-slot .trait-option { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 11px; text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; color: var(--text); }
+.q-person-slot .trait-options button.selected, .q-person-slot .trait-option.selected { border-color: var(--accent); background: var(--accent-bg); }
+.q-person-slot .trait-options b, .q-person-slot .trait-option b { font-size: 11px; color: var(--accent); }
+.q-person-slot .trait-options small, .q-person-slot .trait-option small { font-size: 10px; color: var(--muted); line-height: 1.6; }
 .q-person-slot .notice { padding: 12px 14px; background: var(--accent-bg); border: 1px solid #765c35; border-radius: 8px; color: var(--text); font-size: 11px; line-height: 1.8; margin-top: 18px; }
 
 .q-person-slot .domain-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
